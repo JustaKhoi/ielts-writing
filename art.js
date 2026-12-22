@@ -1,0 +1,128 @@
+// Hình minh họa cho từng cụm từ, khung 200 x 130. Không ghi tiếng Anh trong hình để khỏi lộ đáp án.
+const ART=(()=>{
+const I='#14162b',B='#2f6fe0',D='#2236c7',Y='#ffd92e',R='#e5484d',G='#00a886',O='#f47230',W='#fff',S='#f6c69b',L='#a9b8f2',N='#8a8fa8';
+const r=(x,y,w,h,f,q=3,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${e}/>`;
+const c=(x,y,a,f,e='')=>`<circle cx="${x}" cy="${y}" r="${a}" fill="${f}" ${e}/>`;
+const p=(d,s=I,w=4,f='none')=>`<path d="${d}" stroke="${s}" stroke-width="${w}" fill="${f}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const f=(d,q)=>`<path d="${d}" fill="${q}"/>`;
+const t=(x,y,s,z=16,q=I)=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="700" text-anchor="middle" fill="${q}">${s}</text>`;
+const g=(x,y,k,s,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${s}</g>`;
+const man=(x,y,q=B,k=1)=>g(x,y,k,f('M-17 44V28q0-15 17-15t17 15v16z',q)+c(0,0,11,S)+f('M-12 0q-1-13 12-13t12 13q-4-7-12-7t-12 7z',I));
+const arr=(x1,y1,x2,y2,q=I,w=4)=>{const a=Math.atan2(y2-y1,x2-x1),h=10,z=b=>`${x2-h*Math.cos(a+b)} ${y2-h*Math.sin(a+b)}`;return p(`M${x1} ${y1}L${x2} ${y2}M${z(.55)}L${x2} ${y2}L${z(-.55)}`,q,w)};
+const coin=(x,y,a=9)=>c(x,y,a,Y,`stroke="${I}" stroke-width="2"`)+t(x,y+a*.45,'$',a*1.3);
+const tick=(x,y,k=1,q=G)=>g(x,y,k,p('M-8 0l6 7L9-8',q,5));
+const cross=(x,y,k=1)=>g(x,y,k,p('M-7-7L7 7M7-7L-7 7',R,5));
+const scr=(x,y,w,h,s='')=>r(x,y,w,h,I,6)+r(x+5,y+5,w-10,h-10,W,2)+f(`M${x-10} ${y+h}h${w+20}l-6 8H${x-4}z`,N)+s;
+const book=(x,y,q=R,k=1)=>g(x,y,k,r(-13,-17,26,34,q)+r(-8,-10,16,5,W,1)+r(-13,11,26,6,W,1));
+const bot=(x,y,q=B,k=1,a=0)=>g(x,y,k,r(-4,-24,8,6,R,1)+f('M-4-18h8v5q7 4 7 10v23q0 3-3 3H-8q-3 0-3-3V-3q0-6 7-10z',q)+r(-11,3,22,9,W,0),a);
+const gov=(x,y,k=1)=>g(x,y,k,f('M-34-8L0-28 34-8z',D)+r(-30,-8,60,5,I,0)+[-24,-9,6,21].map(a=>r(a-1,-3,7,26,L,0)).join('')+r(-34,23,68,7,I,0)+c(0,-15,4,Y));
+const fire=(x,y,k=1)=>g(x,y,k,f('M0-18q14 12 11 24-3 11-11 11T-11 6q-1-9 5-13 2 5 5 5Q3-8 0-18z',O)+f('M0-2q7 7 5 12-2 5-5 5t-5-5q-1-5 5-12z',Y));
+const drop=(x,y,k=1)=>g(x,y,k,f('M0-17q13 16 13 24a13 13 0 0 1-26 0q0-8 13-24z',B));
+const sun=(x,y,k=1)=>g(x,y,k,[0,45,90,135,180,225,270,315].map(a=>`<path transform="rotate(${a})" d="M0-17v-7" stroke="${O}" stroke-width="4" stroke-linecap="round"/>`).join('')+c(0,0,12,Y,`stroke="${O}" stroke-width="3"`));
+const atom=(x,y,k=1)=>g(x,y,k,[0,60,120].map(a=>`<ellipse rx="17" ry="7" transform="rotate(${a})" fill="none" stroke="${G}" stroke-width="3"/>`).join('')+c(0,0,4,I));
+const bolt=(x,y,k=1)=>g(x,y,k,`<path d="M4-20L-11 4h9l-4 16L12-6H2z" fill="${Y}" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/>`);
+const clock=(x,y,a=18)=>c(x,y,a,W,`stroke="${I}" stroke-width="4"`)+p(`M${x} ${y-a*.6}V${y}L${x+a*.45} ${y+a*.25}`,R,3.5);
+const pie=(x,y,a,v,q,e)=>{const w=v/100*2*Math.PI,k=[x+a*Math.sin(w),y-a*Math.cos(w)];return c(x,y,a,L)+`<path d="M${x} ${y}V${y-a}A${a} ${a} 0 ${v>50?1:0} 1 ${k[0]} ${k[1]}z" fill="${q}" stroke="${W}" stroke-width="3" ${e||''}/>`};
+const mill=(x,y,k=1)=>g(x,y,k,p('M0 0V48',I,5)+[20,140,260].map(a=>`<path transform="rotate(${a})" d="M-3 0L0-30 4 0z" fill="${W}" stroke="${I}" stroke-width="2"/>`).join('')+c(0,0,4,R));
+const shirt=(x,y,k=1,q=O)=>g(x,y,k,`<path d="M-9-20q9 8 18 0l17 9-7 14-7-4v25h-24V-1l-7 4-7-14z" fill="${q}" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/>`);
+const bin=(x,y,q)=>f(`M${x-24} ${y}h48l-5 42h-38z`,q)+r(x-27,y-5,54,8,I);
+const doc=(x,y,w=52,h=70)=>r(x,y,w,h,W,3,`stroke="${I}" stroke-width="3"`);
+const lines=(x,y,w,n,s=11)=>[...Array(n)].map((_,i)=>r(x,y+i*s,i%2?w*.7:w,4,L,2)).join('');
+const mask=(x,y,k=1)=>g(x,y,k,f('M-18-17q18 7 36 0v16q0 19-18 23-18-4-18-23z',Y)+p('M-10-5q4-4 7 0M3-5q4-4 7 0M-8 5q8 9 16 0',I,3));
+const ax=p('M26 12V112H188',I,4);
+const tree=(x,y,k=1)=>g(x,y,k,r(-4,8,8,30,'#8b5a2b',1)+c(0,-8,20,G)+c(-14,4,13,G)+c(14,4,13,G));
+const home=(x,y,k=1)=>g(x,y,k,r(-22,-8,44,38,O,1)+f('M-29-6L0-32 29-6z',R)+r(-7,8,14,22,I,1));
+const church=f('M-24 24V-2L-8-14V24z',N)+r(-8,-22,16,46,B,0)+f('M-11-22L0-38 11-22z',R)+f('M8 24V-14L24-2V24z',N)+r(-4,8,8,16,I,1);
+const gear=[0,45,90,135].map(a=>`<rect x="-6" y="-31" width="12" height="62" rx="2" fill="${N}" transform="rotate(${a})"/>`).join('')+c(0,0,23,N)+c(0,0,9,'#dfe6ff');
+const bub=(x,y,w,h)=>r(x,y,w,h,W,10)+f(`M${x+10} ${y+h-6}L${x-8} ${y+h+16}L${x+32} ${y+h-2}z`,W);
+const scale=d=>p(`M100 20V108M68 112H132M40 ${28+d}L160 ${28-d}`,I,5)+[[40,28+d],[160,28-d]].map(([x,y])=>p(`M${x} ${y}l-20 34h40z`,I,2.5)+f(`M${x-26} ${y+34}h52q-4 14-26 14t-26-14z`,D)).join('')+c(100,20,6,R);
+return {
+'t1-01_average-weekly-hours':r(18,14,112,102,W,6,`stroke="${I}" stroke-width="3"`)+r(18,14,112,18,R,5)+[34,52,26,60,44,30,48].map((h,i)=>r(26+i*14,110-h,10,h,B,2)).join('')+`<path d="M22 68H126" stroke="${O}" stroke-width="4" stroke-dasharray="7 5"/>`+clock(164,54,24)+t(164,102,'7 ngày',15),
+'t1-01_rose-steadily':[0,1,2,3,4].map(i=>r(20+i*32,106-i*16,32,14+i*16,i%2?L:B,0)).join('')+arr(26,82,150,20,R,5)+man(166,2,O,.0)+c(0,0,0,W),
+'t1-01_remained-the-highest':r(76,64,48,56,D)+r(28,84,48,36,L)+r(124,92,48,28,L)+t(100,100,'1',26,W)+t(52,110,'2',20)+t(148,114,'3',18)+man(100,26,R,.86)+f('M86 14l3-13 6 7 5-9 5 9 6-7 3 13z',Y)+man(52,52,N,.7)+man(148,60,N,.7),
+'t1-01_the-gap-widened':p('M20 62L180 18',B,6)+p('M20 72L180 114',O,6)+p('M60 58v18',I,3)+arr(155,66,155,32,R)+arr(155,66,155,100,R),
+'t1-01_younger-learners':man(56,46,O,.95)+man(104,54,G,.8)+book(80,96,R,.8)+man(160,24,N,1.7)+r(37,64,9,22,D)+r(114,68,8,18,D),
+'t1-01_digital-learning':scr(66,26,100,62,f('M106 44v26l24-13z',R))+man(40,58,G,1.1)+f('M116 6l30 11-30 11-30-11z',I)+p('M146 17v13',Y,4)+r(10,106,180,6,I),
+'t1-03_accounted-for':pie(100,65,54,45,O)+t(127,64,'45%',19,W),
+'t1-03_electricity-generation':f('M14 110l8-58h26l8 58z',N)+f('M56 110l6-44h22l6 44z',L)+p('M30 42q-8-10 4-16t2-16M70 56q-7-9 3-15',N,5)+bolt(114,66,1.2)+arr(128,66,146,66)+c(170,56,20,Y,`stroke="${I}" stroke-width="3"`)+r(162,76,16,14,I)+p('M164 60q6-10 12 0',I,3),
+'t1-03_dominant-source':c(74,66,50,L)+drop(74,68,2.2)+c(150,30,17,W)+fire(150,31,.75)+c(166,70,17,W)+sun(166,70,.62)+c(148,108,17,W)+atom(148,108,.75),
+'t1-03_renewable-sources':sun(38,40,1.25)+mill(100,40,1.25)+f('M0 100q12-14 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0v30H0z',B)+drop(162,58,1.4),
+'t1-03_contributed-only':r(16,44,168,38,L,5)+r(16,44,10,38,R,2)+arr(40,112,24,90,R)+t(80,120,'chỉ 5%',18)+t(105,70,'100%',16,D),
+'t1-03_energy-mix':f('M34 66h132q-4 52-66 52T34 66z',D)+r(28,60,144,9,I,4)+fire(58,34)+drop(88,28)+sun(120,32,.9)+atom(152,34,.95),
+'t1-13_be-collected':bin(100,70,G)+bot(78,38,B,.85,-25)+bot(104,30,L,.85,10)+bot(130,40,B,.85,35)+man(30,62,O,1)+man(170,62,R,1)+t(100,100,'♻',26,W),
+'t1-13_be-sorted':r(14,44,172,9,I,4)+[26,62,98,134,170].map(x=>c(x,58,5,N)).join('')+bot(44,28,B,.7)+r(82,20,16,24,R,3)+bot(130,28,B,.7)+arr(60,64,48,78,I,3)+arr(140,64,152,78,I,3)+bin(46,84,B)+bin(154,84,R)+bot(46,112,W,.5)+r(149,100,10,15,W,2),
+'t1-13_be-shredded':bot(100,26,B,1)+f('M62 40h24l14 20 14-20h24l-14 32H76z',N)+r(68,68,64,20,I)+[76,90,104,118].map(x=>f(`M${x-6} 70l6 8 6-8z`,W)).join('')+[[72,98],[88,108],[100,97],[114,110],[128,100],[80,118],[104,120],[126,118]].map(([x,y],i)=>r(x,y,8,6,i%2?B:L,1,`transform="rotate(${i*23} ${x} ${y})"`)).join(''),
+'t1-13_molten-plastic':f('M52 34h84l-8 50H60z',I)+f('M58 40h72l-1 8H59z',B)+f('M126 40q30-4 30 22v22q0 6-5 6t-5-6V64q0-12-16-10z',B)+f('M134 108q16-14 34 0 6 8-17 8t-17-8z',B)+fire(72,104)+fire(96,106,1.1)+fire(118,104)+p('M76 26q-6-8 0-16M98 26q-6-8 0-16',N,4),
+'t1-13_fibres':r(24,22,50,10,I)+r(24,98,50,10,I)+r(30,32,38,66,O,0)+[40,50,60,70,80,90].map(y=>p(`M30 ${y}l38-6`,W,2)).join('')+['M68 46q30-26 56 0t60-8','M68 66q30-22 56 2t60-4','M68 84q30-18 56 6t60 0'].map((d,i)=>p(d,[O,R,B][i],3)).join(''),
+'t1-13_woven-fabric':(()=>{let s='';for(let i=0;i<7;i++)for(let j=0;j<5;j++)s+=r(39+i*18,20+j*18,17,17,(i+j)%2?O:B,2);for(let i=0;i<7;i++)s+=p(`M${47+i*18} 112v8`,O,3);return s})(),
+'t1-13_manufactured-into':r(10,42,40,46,B)+p('M10 54h40M10 66h40M10 78h40M22 42v46M36 42v46',W,2)+arr(56,66,70,66)+f('M76 96V56l18 12V56l18 12V56l12 8v32z',I)+r(84,78,8,8,Y,0)+r(100,78,8,8,Y,0)+arr(130,66,144,66)+shirt(170,66,1.05),
+'t2-01_self-paced-learning':scr(70,18,112,66,f('M112 34v22l20-11z',D))+r(80,66,92,5,L)+r(80,66,40,5,R)+c(120,68,6,R)+man(36,54,G,1.1)+p('M86 112a10 10 0 1 1 3 8M86 104v9h9',I,4)+r(120,102,6,18,I)+r(131,102,6,18,I)+f('M156 102v18l16-9z',I),
+'t2-01_digital-literacy':scr(30,18,120,74,r(42,30,58,7,L)+r(42,46,58,7,L)+r(42,62,58,7,L)+tick(116,33,.8)+cross(116,50,.8)+tick(116,66,.8))+c(146,76,24,'#ffffffaa',`stroke="${R}" stroke-width="6"`)+p('M163 94l18 20',R,8)+t(146,85,'?',26),
+'t2-01_access-to-resources':man(100,52,O,1.1)+arr(78,56,54,38,I,3)+arr(122,56,146,38,I,3)+arr(78,84,54,96,I,3)+arr(122,84,146,96,I,3)+book(34,30,R)+r(150,16,38,26,I)+f('M164 22v14l12-7z',W)+c(34,102,17,B)+p('M17 102h34M34 85q-12 17 0 34M34 85q12 17 0 34',W,2)+doc(152,82,30,38)+lines(158,90,18,3,9),
+'t2-01_instant-feedback':r(62,8,64,114,I,10)+r(68,18,52,92,W,3)+lines(74,28,40,2)+c(94,76,20,G)+tick(94,76,1.2,W)+bolt(156,46,1.5)+t(156,102,'1 giây',16)+man(28,62,B,1),
+'t2-01_passive-consumption':r(118,20,70,52,I,5)+r(124,26,58,40,L,2)+f('M146 36v20l18-10z',W)+r(148,72,10,14,I)+r(12,72,88,30,R,8)+r(6,58,18,44,'#b7323a',8)+c(34,56,12,S)+f('M22 55q0-13 12-13t12 11q-6-5-24 2z',I)+f('M42 62h40q12 0 12 10H40z',B)+t(62,40,'z',18,N)+t(76,26,'z',22,N)+r(14,102,8,10,I)+r(88,102,8,10,I),
+'t2-01_reliable-sources':doc(36,14,72,98)+lines(48,28,48,6,13)+f('M132 34q18-2 26-12 8 10 26 12 0 44-26 56-26-12-26-56z',D)+tick(158,58,1.7,Y),
+'t2-02_public-funding':gov(44,58,1.05)+coin(94,46)+coin(108,66)+arr(90,86,124,86)+p('M140 116l18-90 18 90M146 90h24',I,4)+r(136,36,44,38,W,2,`stroke="${I}" stroke-width="3"`)+c(150,50,7,R)+f('M142 70l14-16 18 16z',G),
+'t2-02_taxpayers-money':gov(100,34,1)+man(26,82,B,.8)+man(74,86,O,.8)+man(126,86,G,.8)+man(174,82,R,.8)+coin(42,60,8)+coin(84,72,7)+coin(116,72,7)+coin(158,60,8),
+'t2-02_cultural-heritage':f('M22 48q26-6 44-28h12q18 22 44 28l-8 8H30z',R)+r(34,56,8,56,I)+r(102,56,8,56,I)+f('M30 76h84v8H30z',R)+r(22,112,100,7,N)+c(72,102,10,Y)+`<ellipse cx="160" cy="76" rx="24" ry="9" fill="${S}" stroke="${I}" stroke-width="3"/>`+f('M136 78q-5 18 2 34h44q7-16 2-34-24 14-48 0z',O)+p('M140 50l14 22M182 48l-14 24',I,4),
+'t2-02_commercial-market':r(28,52,104,60,W,2,`stroke="${I}" stroke-width="3"`)+[0,1,2,3,4].map(i=>f(`M${22+i*23.2} 26h23.2v24q-11.6 14-23.2 0z`,i%2?W:R)).join('')+p('M22 26h116',I,4)+r(40,72,30,40,D)+r(82,72,40,24,L)+g(166,70,1,f('M-20-14L-4-30h24v60h-40z',Y)+c(8,-20,4,W)+t(0,16,'$',26))+p('M174 50q14-20 4-34',I,3),
+'t2-02_state-subsidy':gov(38,56,.95)+arr(74,58,98,58)+f('M108 60q40-46 80 0z',D)+r(112,60,72,30,R,0)+r(128,60,40,30,I,0)+mask(148,74,.55)+[116,132,148,164,180].map(x=>`<ellipse cx="${x}" cy="96" rx="8" ry="4" fill="${Y}" stroke="${I}" stroke-width="2"/><ellipse cx="${x}" cy="104" rx="8" ry="4" fill="${Y}" stroke="${I}" stroke-width="2"/><ellipse cx="${x}" cy="112" rx="8" ry="4" fill="${Y}" stroke="${I}" stroke-width="2"/>`).join(''),
+'t2-02_public-scrutiny':doc(66,54,68,66)+lines(76,66,48,3)+coin(100,106,8)+[[40,30],[100,22],[160,30]].map(([x,y])=>`<path d="M${x-28} ${y}q28-28 56 0-28 28-56 0z" fill="${W}" stroke="${I}" stroke-width="3"/>`+c(x,y,9,B)+c(x,y,4,I)).join('')+p('M50 52l10 10M150 52l-10 10',R,3),
+'t2-07_selection-criteria':doc(74,10,96,110)+[30,58,86].map((y,i)=>r(84,y-8,18,18,W,3,`stroke="${I}" stroke-width="3"`)+(i<2?tick(93,y,.75):cross(93,y+1,.6))+r(112,y-3,46,6,L)).join('')+man(36,56,O,1.2),
+'t2-07_recruitment-process':man(18,46,B,.62)+man(40,46,O,.62)+man(62,46,G,.62)+arr(78,60,92,60)+doc(98,40,26,38)+lines(103,49,16,2,9)+arr(130,60,144,60)+man(170,42,O,1)+tick(188,28,1)+t(40,104,'nộp',14)+t(111,104,'xét',14)+t(170,108,'nhận',14),
+'t2-07_unconscious-bias':man(44,66,O,1.3)+`<path d="M74 56l10-6" stroke="${W}" stroke-width="6"/>`+f('M84 8h100q8 0 8 8v52q0 8-8 8H92L70 86l6-18V16q0-8 8-8z',W)+man(106,28,O,.8)+tick(106,8,0)+man(158,28,B,.8)+r(84,14,44,58,'none',6,`stroke="${G}" stroke-width="4"`)+cross(182,64,.7)+t(44,48,'',1),
+'t2-07_work-sample-test':scr(78,32,84,54,p('M94 50l-8 8 8 8M112 50l8 8-8 8M106 48l-6 20',D,4))+man(44,46,G,1.15)+r(14,96,172,8,I)+p('M24 104v18M176 104v18',I,5)+clock(178,28,16),
+'t2-07_candidate-suitability':(()=>f('M20 30h52v24q-14-6-14 10t14 10v26H20z',L)+f('M104 30h64v70h-64V76q-14 8-14-11t14-11z',O)+man(136,48,D,.9)+arr(96,116,70,116,I)+tick(182,24,1.1))(),
+'t2-07_structured-scoring':r(24,12,152,106,W,5,`stroke="${I}" stroke-width="3"`)+p('M24 46h152M24 82h152M66 12v106',I,2.5)+[[29,B,8],[64,O,6],[99,G,9]].map(([y,q,n])=>c(45,y-3,7,S)+f(`M34 ${y+13}q0-9 11-9t11 9z`,q)+[0,1,2,3,4].map(i=>r(74+i*13,y-6,10,12,i<n/2-.4?Y:L,2)).join('')+t(158,y+6,n,18)).join(''),
+'s-overview_an-upward-trend':ax+p('M34 100L176 60',B,6)+p('M34 84L176 38',O,6)+p('M34 66L170 18',G,6),
+'s-overview_the-opposite-pattern':ax+arr(36,96,172,26,B,6)+arr(36,30,172,98,R,6),
+'s-overview_by-far':r(10,102,180,6,N)+p('M168 18v84',I,4)+f('M168 18h26v18h-26z',R)+man(148,58,O,1)+man(26,64,N,.85)+man(52,64,N,.85)+p('M76 88h48',R,4)+p('M84 80l-8 8 8 8M116 80l8 8-8 8',R,4),
+'s-overview_the-most-striking-feature':f('M100 0L66 112h68z','#fff6bf')+[[34,34],[58,46],[128,40],[152,30]].map(([x,h])=>r(x,112-h,18,h,L)).join('')+r(90,34,20,78,R)+r(20,112,160,5,I)+f('M100 6l5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2z',O),
+'s-overview_throughout-the-period':p('M22 92H178',I,5)+r(22,50,156,24,G,4)+[22,74,126,178].map(x=>p(`M${x} 84v16`,I,4)).join('')+t(30,120,'2000',15)+t(170,120,'2030',15)+f('M84 40l3-20 13 11 13-11 3 20z',Y),
+'s-overview_three-broad-stages':[14,76,138].map((x,i)=>r(x,24,50,58,[B,O,G][i],8)+t(x+25,62,i+1,28,W)).join('')+arr(64,53,75,53)+arr(126,53,137,53)+[20,32,44,56,84,96,108,146,158,170].map(x=>c(x,102,4,N)).join(''),
+'s-trend_surged':ax+p('M34 102L88 96 112 28',R,7)+arr(112,30,116,12,R,7)+t(152,40,'+++',22,R),
+'s-trend_climbed-gradually':ax+p('M34 98C80 92 130 74 176 44',G,7)+t(110,46,'từng chút',15),
+'s-trend_fell-sharply':ax+p('M34 22L88 28 112 90',R,7)+arr(112,88,116,106,R,7)+t(152,50,'−−−',22,R),
+'s-trend_remained-stable':ax+p('M34 62H178',B,7)+p('M34 44H178M34 80H178',N,2),
+'s-trend_levelled-off':ax+p('M34 102L92 40',N,7)+p('M92 40H178',B,7)+c(92,40,7,R),
+'s-trend_reached-a-peak':f('M20 114L92 30 164 114z',L)+f('M92 30l-20 23 12 6 8-7 8 7 12-6z',W)+p('M92 30V6',I,4)+f('M92 6h26l-6 8 6 8H92z',R)+r(12,112,176,6,I),
+'s-trend_fluctuated':ax+p('M34 70L54 36 76 92 98 38 120 90 142 42 164 84 178 56',O,6),
+'s-trend_dipped-slightly':ax+p('M34 46H84L106 62 128 46H178',B,7)+arr(106,84,106,70,R),
+'s-compare_the-largest-proportion':pie(100,72,50,60,O)+t(122,80,'60%',18,W)+f('M84 20l3-17 13 9 13-9 3 17z',Y),
+'s-compare_making-up-only':c(84,66,52,L)+`<path d="M84 66V14A52 52 0 0 1 100 16.500z" fill="${R}" stroke="${W}" stroke-width="2"/>`+arr(140,34,106,22,R)+t(160,50,'chỉ 4%',16),
+'s-compare_broadly-similar':r(46,34,34,80,B)+r(120,38,34,76,O)+t(100,84,'≈',34)+r(30,112,140,5,I),
+'s-compare_double-that-of':r(46,24,34,90,B)+p('M46 69h34',W,3)+r(116,69,34,45,O)+t(133,56,'1',20)+t(63,17,'×2',18,R)+r(30,112,140,5,I),
+'s-compare_respectively':c(56,30,17,B)+t(56,37,'A',18,W)+c(144,30,17,O)+t(144,37,'B',18,W)+arr(56,52,56,82,B)+arr(144,52,144,82,O)+t(56,110,'20%',20)+t(144,110,'35%',20),
+'s-compare_a-clear-contrast':r(0,0,100,130,W,0)+r(100,0,100,130,I,0)+r(36,18,30,94,B)+r(134,96,30,16,Y),
+'s-map_was-constructed':r(98,54,56,60,B)+[62,80,98].map(y=>[106,122,138].map(x=>r(x,y,9,9,Y,1)).join('')).join('')+p('M50 114V16H150M50 34L84 16M126 16v20',O,5)+r(114,36,24,10,R)+r(20,112,160,6,I),
+'s-map_were-demolished':f('M106 114V58l12 10 8-20 12 14 16-22v74z',N)+c(80,72,17,I)+p('M80 56L58 8M20 114V20L58 8',I,4)+[[104,46],[128,34],[96,96],[164,60]].map(([x,y],i)=>r(x,y,9,8,R,1,`transform="rotate(${i*30} ${x} ${y})"`)).join('')+r(12,112,176,6,I),
+'s-map_made-way-for':g(44,64,1,`<g opacity=".45">${tree(0,0,1.1)}</g>`)+cross(44,56,1.6)+arr(82,70,110,70)+home(150,72,1.2),
+'s-map_was-converted-into':f('M16 96V50l16 12V50l16 12V50l16 12v34z',N)+r(24,74,10,22,I,0)+arr(76,62,112,62)+gov(154,70,.95)+t(94,46,'đổi',15),
+'s-map_was-extended':r(0,52,100,30,I,0)+p('M6 67H94',Y,3)+`<rect x="102" y="52" width="66" height="30" fill="none" stroke="${R}" stroke-width="4" stroke-dasharray="8 6"/>`+arr(110,67,186,67,R,5)+f('M0 104q12-10 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0v26H0z',G),
+'s-map_remained-unchanged':[14,108].map(x=>r(x,18,78,82,W,4,`stroke="${I}" stroke-width="3"`)+g(x+39,66,.9,church)).join('')+t(100,66,'=',26,G)+t(53,120,'xưa',15)+t(147,120,'nay',15),
+'s-map_to-the-north-of':r(82,12,40,34,B,5)+t(102,38,'P',26,W)+arr(102,76,102,52,R,5)+r(66,84,72,30,O,4)+r(76,92,14,12,W,1)+r(95,92,14,12,W,1)+r(114,92,14,12,W,1)+c(82,117,5,I)+c(122,117,5,I)+c(168,38,20,W,`stroke="${I}" stroke-width="3"`)+f('M168 22l7 16h-14z',R)+f('M168 54l7-16h-14z',N)+t(168,14,'B',14),
+'s-process_the-process-begins-with':[60,108,156].map((x,i)=>c(x,78,16,i?L:R)+(i<2?arr(x+18,78,x+29,78):'')).join('')+t(60,85,'1',20,W)+p('M60 60V14',I,4)+f('M60 14h32l-8 9 8 9H60z',G)+man(24,60,B,.8),
+'s-process_after-this-stage':r(20,40,60,50,L,6)+tick(50,65,1.7)+arr(86,65,116,65,R,5)+r(124,40,60,50,W,6,`stroke="${I}" stroke-width="3" stroke-dasharray="6 5"`)+clock(100,28,14)+t(154,73,'?',26,N),
+'s-process_the-next-step-involves':[40,100,160].map((x,i)=>c(x,70,i===1?24:15,i===1?R:L)+t(x,i===1?79:76,i+1,i===1?26:17,i===1?W:I)).join('')+arr(57,70,73,70)+arr(126,70,142,70)+p('M44 44q28-34 50-6',I,4)+arr(90,33,97,43),
+'s-process_is-then-transferred-to':r(16,20,52,56,L,6)+r(16,42,52,34,B,5)+p('M68 64h34v-24h38v18',I,9)+p('M68 64h34v-24h38v18',B,4)+r(112,60,68,56,L,6)+r(112,84,68,32,B,5)+arr(84,92,104,100,R),
+'s-process_this-produces':g(56,62,1.25,gear)+arr(98,62,122,62,R,5)+f('M128 102q30-58 60 0z',O)+[[142,40],[158,28],[174,42]].map(([x,y])=>c(x,y,4,Y)).join('')+r(120,102,72,5,I),
+'s-process_is-packaged-for-sale':f('M34 46l54-20 54 20-54 20z',S)+f('M34 46v50l54 22V66z',O)+f('M142 46v50l-54 22V66z','#c9561d')+p('M61 36l54 20v16',W,5)+g(164,72,.9,f('M-18-12L-4-26h22v52h-36z',Y)+c(8,-17,4,W)+t(0,16,'$',24)),
+'s-intro_i-would-argue-that':man(48,56,B,1.35)+bub(84,10,102,58)+t(135,54,'!',44,R)+r(20,98,56,20,I),
+'s-intro_has-some-merit':bub(50,10,130,76)+lines(64,26,60,1)+tick(150,29,1)+lines(64,48,80,1)+cross(150,49,.7)+lines(64,68,50,1)+cross(150,68,.7)+man(28,62,O,1.1),
+'s-intro_i-side-with':r(10,18,70,94,'#cfe9e2',8)+r(120,18,70,94,'#f7d3d5',8)+man(30,56,G,.8)+man(60,56,G,.8)+man(140,56,R,.8)+man(170,56,R,.8)+man(100,48,B,1.1)+arr(100,20,66,26,B,5),
+'s-intro_is-largely-driven-by':g(66,66,1.6,gear)+g(134,50,.85,gear)+p('M26 40a48 48 0 0 1 32-24',R,5)+arr(52,17,64,14,R,5)+arr(156,62,186,62,I,5),
+'s-intro_outweigh-the-drawbacks':scale(12)+t(48,68,'+',36,G)+t(152,44,'−',36,R),
+'s-intro_underlying-causes':tree(100,34,1.05)+r(0,66,200,5,'#8b5a2b',0)+r(0,70,200,60,'#e7c9a3',0)+p('M100 66V92M100 74Q80 82 66 104M100 74q20 8 34 30M100 92q-10 8-14 26M100 92q10 8 14 26',R,5)+c(134,100,20,'#ffffff66',`stroke="${I}" stroke-width="5"`)+p('M148 114l12 12',I,6),
+'s-body_the-main-reason-for-this-is-that':t(158,82,'?',66,D)+c(58,64,34,R)+t(58,75,'1',32,W)+c(30,22,11,L)+c(30,110,11,L)+arr(98,64,126,64,I,5),
+'s-body_this-means-that':home(42,72,1)+coin(24,24)+coin(44,18)+coin(64,24)+p('M84 58h24M84 72h24',I,5)+p('M102 46l20 19-20 19',I,5)+man(142,56,O,1)+p('M124 114h66M134 114l10-8',I,4)+t(174,76,'xa',16),
+'s-body_over-time':tree(32,96,.42)+tree(82,80,.75)+tree(150,60,1.2)+r(10,112,180,6,'#8b5a2b')+clock(32,28,17)+arr(56,28,104,28),
+'s-body_can-lead-to':[[34,-0],[62,16],[92,34],[128,56]].map(([x,a],i)=>`<g transform="rotate(${60-i*20} ${x+8} 108)">${r(x,48,14,60,[R,O,Y,B][i],3)}</g>`).join('')+r(12,108,176,6,I)+arr(24,24,96,24,R,5),
+'s-body_a-clear-example-of-this':r(76,12,112,76,W,4,`stroke="${I}" stroke-width="4"`)+home(116,54,.85)+g(158,52,.42,scr(-30,-20,60,44))+man(34,52,B,1.2)+p('M50 74l34-18',S,7)+p('M112 88l-10 28M152 88l10 28',I,4),
+'s-body_for-this-reason':c(48,48,26,Y,`stroke="${I}" stroke-width="3"`)+r(38,74,20,16,I)+p('M40 52q8-12 16 0',I,3)+arr(84,58,114,58,R,6)+doc(126,20,56,78)+lines(136,32,36,2)+tick(154,76,1.6),
+'s-counter_admittedly':man(48,60,B,1.3)+p('M66 76L82 44',B,9)+c(83,40,7,S)+bub(98,12,90,52)+tick(143,38,1.7)+man(164,86,R,.8),
+'s-counter_it-overlooks-the-fact-that':man(50,54,O,1.4)+r(33,49,34,10,I,2)+doc(118,20,60,84)+lines(128,34,40,2)+t(148,86,'!',34,R)+p('M84 52h22',N,4)+cross(95,52,1),
+'s-counter_too-broad-as-a-general-rule':f('M8 58q92-88 184 0z',D)+p('M100 14v8',I,4)+[28,64,136,172].map(x=>man(x,74,G,.75)).join('')+man(100,74,R,.75)+cross(100,64,1.1),
+'s-counter_the-real-issue-is-not':r(24,26,46,78,I,8)+r(29,34,36,56,L,2)+p('M20 22l56 86M76 22L20 108',R,6)+arr(88,64,112,64,I,5)+man(152,50,O,1.2)+r(140,78,12,20,I,2)+`<circle cx="152" cy="68" r="42" fill="none" stroke="${R}" stroke-width="4" stroke-dasharray="8 6"/>`,
+'s-counter_in-conclusion':doc(48,8,84,112)+lines(58,20,64,5)+r(56,82,68,26,Y,2)+lines(62,89,54,2,9)+p('M156 108V40',I,4)+f('M156 40h32v22h-32z',I)+[0,1,2,3].map(i=>r(156+(i%4)*8,i%2?51:40,8,11,W,0)).join(''),
+'s-counter_strike-a-balance-between':scale(0)+coin(40,48,13)+tree(160,46,.5)
+}})();
