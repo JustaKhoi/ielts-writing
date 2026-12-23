@@ -104,4 +104,4 @@ const SETS=[
 for(const s of SETS){MORE[s.id]={ph:s.ph.map(p=>p[3]),read:s.read.map(r=>({x:r.x,e:r.e})),order:s.order.map(o=>o[2])}}
 const SSTEPS=[["ph","Cụm từ","Xem hình, chọn đáp án, rồi tự gõ"],["read","Dùng đúng chỗ","Chọn câu hợp với tình huống"],["fr","Ghép câu","Ghép câu đúng trật tự"]];
 // Bộ câu hợp với từng dạng đề, hiện trong trang bài học và lúc viết
-const USE={line:["s-overview","s-trend","s-compare"],bar:["s-overview","s-compare"],process:["s-overview","s-process"],map:["s-overview","s-map"]},USE2=["s-intro","s-body","s-counter"];
+const USE={line:["s-overview","s-trend","s-compare"],bar:["s-overview","s-compare"],process:["s-overview","s-process"],map:["s-overview","s-map"],pie:["s-overview","s-trend","s-compare"],table:["s-overview","s-compare"],mixed:["s-overview","s-compare"]},USE2=["s-intro","s-body","s-counter"];
