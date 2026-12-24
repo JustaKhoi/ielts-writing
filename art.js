@@ -82,6 +82,8 @@ const gav=(x,y,k=1)=>g(x,y,k,r(-22,-12,34,18,'#8b5a2b',3)+r(-3,4,7,40,'#8b5a2b',
 const med=(x,y,k=1,q=Y)=>g(x,y,k,f('M-14-34h10l8 22H-6zM14-34H4l-8 22H6z',R)+c(0,4,16,q,`stroke="${I}" stroke-width="3"`)+t(0,10,'1',16));
 const desk=(x,y,w=40,q=O)=>r(x-w/2,y,w,7,q,1)+r(x-w/2+3,y+7,4,16,I,0)+r(x+w/2-7,y+7,4,16,I,0);
 const globe=(x,y,a=30)=>g(x,y,a/30,c(0,0,30,B,`stroke="${I}" stroke-width="3"`)+f('M-22-14q10-12 22-10 6 8-4 14-2 10-12 8-8-4-6-12zM2 2q14-8 22 2-2 16-14 20-8-8-8-22zM10-24q10 4 14 12-8 2-14-4z',G));
+// env phong bì
+const env=(x,y,k=1)=>g(x,y,k,r(-34,-22,68,44,W,4,`stroke="${I}" stroke-width="4"`)+p('M-32-19L0 6 32-19',I,4));
 const gnd=r(8,114,184,6,I),kid=(x,y,q=G)=>man(x,y,q,.7);
 return {
 't1-01_average-weekly-hours':r(18,14,112,102,W,6,`stroke="${I}" stroke-width="3"`)+r(18,14,112,18,R,5)+[34,52,26,60,44,30,48].map((h,i)=>r(26+i*14,110-h,10,h,B,2)).join('')+`<path d="M22 68H126" stroke="${O}" stroke-width="4" stroke-dasharray="7 5"/>`+clock(164,54,24)+t(164,102,'7 ngày',15),
@@ -476,5 +478,35 @@ return {
 'n2-15_old-fashioned-displays':r(28,28,144,68,'#c9dcff',2,`stroke="#8b5a2b" stroke-width="7"`)+g(70,68,1,f('M-10-20h20l-4 8q12 8 6 24H-12Q-18-4-6-12z',O))+doc(104,40,50,44)+lines(110,46,36,4,9)+p('M28 28l24 14M28 28l8 28M28 42q8 0 14-8',N,2)+face(100,114,12,-1),
 'n2-15_entrance-fees':r(104,20,78,94,D,3)+r(122,52,42,62,W,1)+ticket(56,48)+coin(40,82,14)+coin(72,82,14)+arr(84,64,112,64,R,4)+gnd,
 'n2-15_interactive':scr(56,12,112,76)+c(92,48,13,O)+f('M124 34l16 28h-32z',G)+g(66,88,1.2,p('M0 26V0M0 0q0-16 8-16t8 14l14 6v22',S,8))+c(74,66,14,'none',`stroke="${R}" stroke-width="3"`),
-'n2-15_heritage':gov(100,54,1.7)+heart(166,30,1.2)+p('M20 114Q60 84 100 114Q140 84 180 114',G,7)
+'n2-15_heritage':gov(100,54,1.7)+heart(166,30,1.2)+p('M20 114Q60 84 100 114Q140 84 180 114',G,7),
+'m-frame_i-am-writing-to':env(62,74,1.2)+g(132,58,1.2,f('M-8 34l4-14L26-26l10 7L6 28z',Y)+f('M26-26l6-9 10 7-6 9z',R)+f('M-8 34l4-14 10 8z',S))+arr(120,112,176,112,B,4),
+'m-frame_thank-you-for-your-email':env(58,66,1.25)+heart(58,34,1.1)+man(150,56,B,1.2)+face(150,56,13,1,S)+arr(92,84,122,84,G,5)+gnd,
+'m-frame_please-let-me-know':man(46,56,O,1.2)+bub(84,16,92,58)+t(130,58,'?',44,B)+arr(150,98,84,98,G,5)+gnd,
+'m-frame_look-forward-to-hearing-from-you':man(44,58,G,1.2)+face(44,58,13,1,S)+env(146,60,1)+arr(112,60,72,60,R,5)+clock(100,26,15)+gnd,
+'m-frame_kind-regards':doc(48,8,104,112)+lines(62,24,76,4,13)+p('M64 92q8-18 14-4t12-6 10 6 18-6',B,4)+p('M62 106h56',I,3)+face(136,96,11,1),
+'m-frame_yours-sincerely':doc(48,8,104,112)+lines(62,24,76,4,13)+p('M64 92q8-18 14-4t12-6 10 6 18-6',B,4)+p('M62 106h56',I,3)+med(138,92,.75,R).replace('>1<','><'),
+'m-ask_could-you-please-send-me':doc(20,22,50,66)+lines(28,34,34,4,12)+arr(78,56,116,56,R,6)+man(150,50,B,1.2)+p('M134 76l-16-8M166 76l14-8',S,7)+gnd,
+'m-ask_i-would-be-grateful-if-you-could':man(56,56,G,1.25)+heart(56,96,1.2,R)+bub(96,14,84,58)+tick(138,44,2)+gnd,
+'m-ask_could-you-let-me-know':man(44,56,O,1.2)+bub(80,14,60,46)+t(110,48,'?',34,B)+man(160,56,B,1.2)+face(160,56,13,1,S)+gnd,
+'m-ask_would-like-to-request':man(42,56,O,1.2)+p('M58 82L86 74',S,7)+doc(84,34,46,60)+lines(92,46,30,2,11)+r(92,72,12,12,W,2,`stroke="${I}" stroke-width="3"`)+tick(98,77,.7)+man(166,56,B,1.2)+arr(130,22,156,22,R,5)+gnd,
+'m-ask_further-details-about':doc(18,24,46,60)+lines(26,36,30,3,12)+t(84,66,'+',34,R)+doc(104,10,76,104)+lines(116,24,52,7,12)+lens(166,96,17),
+'m-ask_thank-you-in-advance-for':heart(48,56,2.2)+arr(80,58,112,58,G,6)+box(150,58,1.4)+clock(150,22,14)+gnd,
+'m-meet_are-you-free':cal(20,24,76,76,4,3,0)+man(142,54,O,1.2)+t(176,46,'?',34,R)+gnd,
+'m-meet_would-you-be-available-for':man(38,56,D,1.1)+man(162,56,B,1.1)+clock(100,32,20)+desk(100,78,64)+t(100,114,'?',26,R),
+'m-meet_be-convenient-for-you':clock(62,58,36)+tick(62,108,1.4)+face(146,60,30,1),
+'m-meet_could-we-meet-on':cal(18,22,82,82,4,3,6)+man(130,60,O,1)+man(170,60,B,1)+p('M138 84h22',S,7)+gnd,
+'m-meet_set-up-a-meeting':cal(14,24,72,72,3,3,5)+arr(92,60,112,60,R,5)+[128,154,180].map((x,i)=>man(x,40,[B,G,O][i],.75)).join('')+r(114,74,80,10,'#8b5a2b',3)+r(122,84,6,30,I,0)+r(180,84,6,30,I,0)+gnd,
+'m-meet_discuss-this-further':man(44,66,B,1.1)+man(156,66,O,1.1)+bub(50,10,44,30)+bub(106,10,44,30)+doc(86,60,28,38)+lines(91,68,18,3,9)+gnd,
+'m-send_please-find-the-report-attached':env(70,72,1.4)+doc(120,24,54,72)+r(130,64,8,22,B,0)+r(143,52,8,34,O,0)+r(156,42,8,44,G,0)+p('M112 62V26q0-12 11-12t11 12v34q0 7-6 7t-6-7V30',I,4),
+'m-send_i-m-attaching':doc(96,20,70,90)+lines(108,36,46,5,13)+g(66,66,1.6,p('M-10 20V-14q0-12 10-12t10 12v32q0 7-6 7t-6-7V-8',R,5)),
+'m-send_i-am-pleased-to-share':man(48,56,G,1.2)+face(48,56,13,1,S)+p('M64 80L92 72',S,7)+box(112,66,1.2)+f('M112 16l6 12 13 2-10 9 3 13-12-6-12 6 3-13-10-9 13-2z',Y)+man(168,56,B,1.1)+gnd,
+'m-send_have-any-feedback':doc(22,18,72,92)+lines(34,32,48,5,13)+p('M34 58q24-10 48 0',R,4)+bub(104,18,80,56)+p('M118 42l12-12M126 58h40',R,5)+tick(156,38,1.1),
+'m-send_as-you-know':man(56,58,B,1.25)+bub(96,14,84,56)+`<path d="M126 36a12 12 0 1 1 24 0q0 7-5 11v5h-14v-5q-5-4-5-11z" fill="${Y}" stroke="${I}" stroke-width="3"/>`+tick(166,40,.9)+gnd,
+'m-send_keep-you-posted':[22,66,110].map((x,i)=>env(x+16,86-i*22,.62)).join('')+arr(30,116,130,72,G,5)+man(168,56,O,1.1)+gnd,
+'m-problem_bring-to-your-attention':f('M58 16l46 80H12z',Y)+p('M58 16l46 80H12z',I,5)+t(58,86,'!',44)+man(156,54,B,1.2)+arr(108,62,132,62,R,5)+gnd,
+'m-problem_some-difficulties-with':scr(18,18,104,74)+g(70,50,1,gear)+bolt(146,48,1.2)+face(166,92,18,-1),
+'m-problem_would-like-to-apologise-for':man(60,54,B,1.25)+face(60,54,13,-1,S)+p('M46 88q14 10 28 0',S,8)+clock(146,54,30)+t(146,112,'+15',22,R)+gnd,
+'m-problem_any-inconvenience-caused':box(56,72,1.4)+p('M40 52l12 14-10 12 14 12',R,4)+face(144,58,30,-1)+arr(88,66,108,66,N,5)+gnd,
+'m-problem_thank-you-for-your-understanding':man(48,56,O,1.2)+man(152,56,B,1.2)+p('M66 82h68',S,9)+heart(100,42,1.7)+gnd,
+'m-problem_i-m-following-up-to-see-if':env(46,38,.85)+env(46,90,.85)+p('M80 38q26 0 26 24t-26 26',N,4)+arr(96,86,82,90,R,5)+clock(150,44,24)+t(150,112,'?',36,B)
 }})();
