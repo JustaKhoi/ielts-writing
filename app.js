@@ -83,6 +83,21 @@ const srcs=k=>k.flatMap((s,i)=>[i?' · ':'',h('a',{href:MSRC[s][1],target:'_blan
 const email=()=>[h('section',{class:'band'},h('div',{class:'in split'},h('div',{},h('h1',{class:'dark'},'Email công việc'),h('p',{class:'mut lead'},'Năm bộ câu cơ bản, mỗi bộ khoảng 10 phút, cuối mỗi bộ bạn tự viết một email.'),MAIL.map(row)),
   h('div',{class:'chain'},h('h2',{},'Khung của một email'),h('ol',{},MFRAME.map(([n,en,tip,...s])=>h('li',{},h('small',{},n),h('b',{lang:'en',class:'pl'},en),h('p',{},tip),h('small',{},'Theo ',srcs(s))))))))
  ,h('section',{class:'band alt'},h('div',{class:'in'},h('h2',{},'Nguồn'),h('p',{class:'mut'},'Mẫu câu lấy theo các trang dưới đây. Tình huống, câu hỏi và email mẫu trên web được soạn mới.'),h('ul',{class:'srcs'},Object.keys(MSRC).map(k=>h('li',{},srcs([k]))))))];
+// ---- Chuyển tiến độ giữa web, app Windows và máy khác. window.APP chỉ có trong app Windows ----
+let moveMsg='';
+const takeIn=txt=>{let o;try{o=JSON.parse(txt.trim())}catch{return null}const r=o?.tienDo;if(o?.app!=='ielts-writing'||!r||typeof r!=='object')return null;
+ let n=0;for(const k in r){const v=r[k];if(!/^(srs|step|essay)_[\w-]+$/.test(k)||!v||typeof v!=='object'||!Number.isFinite(v.at))continue;const at=Math.min(v.at,Date.now());if(D[k]&&at<=(D[k].at||0))continue;
+  D[k]={...Object.fromEntries(Object.entries(v).filter(([,x])=>['string','number','boolean'].includes(typeof x))),at};n++;push(k)}
+ local();return n};
+const transfer=()=>{const say2=t=>{moveMsg=t;out.textContent=t},out=h('p',{role:'status'},moveMsg),pack=()=>JSON.stringify({app:'ielts-writing',tienDo:D});
+ const take=t=>{const n=takeIn(t);if(n===null)return say2('Nội dung này không phải tiến độ của web. Hãy chọn đúng file tien-do-ielts, hoặc dán đủ cả đoạn chữ.');moveMsg=n?`Đã nhập ${n} mục mới hơn.`:'Tiến độ ở đây đã đủ, không có mục nào mới hơn.';route();document.querySelector('.move')?.scrollIntoView({block:'center'})};
+ const file=h('input',{type:'file',id:'tdfile',accept:'.json,application/json',hidden:true,onchange:e=>{const f=e.target.files[0];if(f)f.text().then(take)}}),ta=h('textarea',{id:'tdtext',rows:3,'aria-label':'Dán đoạn chữ tiến độ',placeholder:'Hoặc dán đoạn chữ đã chép vào đây'});
+ return h('details',{class:'tbl move',open:!!moveMsg},h('summary',{},window.APP?'Cập nhật bài và chuyển tiến độ':'Chuyển tiến độ sang máy khác hoặc app Windows'),
+  window.APP&&h('div',{class:'btns'},h('button',{class:'main',onclick:async e=>{const b=e.currentTarget;b.disabled=true;say2('Đang tải bài mới, chờ chút.');const r=await APP.update();say2(r.msg);if(r.fresh)location.reload();else b.disabled=false}},'Cập nhật bài mới')),
+  h('p',{},'Xuất ở nơi đang có tiến độ, rồi nhập ở nơi mới. Hai bên có cùng một mục thì mục học gần hơn được giữ.'),
+  h('div',{class:'btns'},!window.claude?.use&&h('button',{class:'soft',onclick:()=>{const u=URL.createObjectURL(new Blob([pack()],{type:'application/json'}));const d=new Date;h('a',{href:u,download:`tien-do-ielts-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`}).click();setTimeout(()=>URL.revokeObjectURL(u),5e3);say2('Đã lưu file tien-do-ielts vào thư mục Tải xuống.')}},'Xuất ra file'),
+   h('button',{class:'soft',onclick:()=>navigator.clipboard.writeText(pack()).then(()=>say2('Đã chép. Mở nơi mới và dán vào ô bên dưới.'),()=>say2('Trình duyệt không cho chép. Hãy thử lại.'))},'Chép dạng chữ'),
+   h('button',{class:'soft',onclick:()=>file.click()},'Nhập từ file')),file,ta,h('div',{class:'btns'},h('button',{class:'soft',onclick:()=>ta.value.trim()?take(ta.value):say2('Ô đang trống. Hãy dán đoạn chữ vào trước.')},'Nhập đoạn đã dán')),out)};
 const home=()=>{const n=next(),d=due().length,known=Object.values(PH).filter(p=>(D['srs_'+p.id]?.b||0)>=3).length,seen=Object.values(PH).filter(p=>D['srs_'+p.id]).length;
  return [h('section',{class:'band hero'},h('div',{class:'in'},
    h('div',{},h('h1',{},n?(nDone(n[0])?'Học tiếp: ':'Bắt đầu: ')+n[1][1].toLowerCase():'Bạn đã học hết các bài'),h('p',{},n?`${n[0].name}, ${n[0].mail?'email công việc':'Task '+n[0].task}. ${n[1][2]}.`:'Ôn lại cụm từ mỗi ngày để giữ trí nhớ.'),
@@ -93,7 +108,7 @@ const home=()=>{const n=next(),d=due().length,known=Object.values(PH).filter(p=>
   h('section',{class:'band'},h('div',{class:'in two'},[1,2].map(t=>h('div',{},h('h2',{},t===1?'Task 1: tả hình':'Task 2: lập luận'),LABS.filter(l=>l.task===t).map(row))))),
   h('section',{class:'band alt'},h('div',{class:'in'},h('h2',{},'Câu dùng cho mọi đề'),h('p',{class:'mut'},'Mỗi bộ khoảng 10 phút. Lúc viết bài, bạn mở lại được các câu này ngay cạnh khung viết.'),h('div',{class:'two'},[1,2].map(t=>h('div',{},h('h3',{},'Task '+t),SETS.filter(l=>l.task===t).map(row)))))),
   h('section',{class:'band'},h('div',{class:'in'},h('h2',{},'Email công việc'),h('p',{class:'mut'},'Phần nhỏ, học riêng với IELTS. Mẫu câu lấy theo British Council, Purdue OWL, UNC và Harvard Business Review.'),h('div',{class:'two'},[MAIL.slice(0,3),MAIL.slice(3)].map(a=>h('div',{},a.map(row)))),h('div',{class:'btns'},h('button',{class:'soft',onclick:()=>go('email')},'Xem khung email và nguồn')))),
-  h('section',{class:'band foot'},h('div',{class:'in'},h('p',{class:'save'},saveMsg),h('p',{},'Đề và cụm từ lấy từ bộ IELTS Writing 2025–2026 của The Forum Center. Đề dự đoán, số lần đã ra và cụm từ lấy từ bộ dự đoán 21–31/12/2026 của thầy Ngọc Bách. Câu hỏi, ví dụ, bài tham khảo và phần giải thích được soạn mới.')))].filter(Boolean)};
+  h('section',{class:'band foot'},h('div',{class:'in'},h('p',{class:'save'},saveMsg),transfer(),h('p',{},'Đề và cụm từ lấy từ bộ IELTS Writing 2025–2026 của The Forum Center. Đề dự đoán, số lần đã ra và cụm từ lấy từ bộ dự đoán 21–31/12/2026 của thầy Ngọc Bách. Câu hỏi, ví dụ, bài tham khảo và phần giải thích được soạn mới.')))].filter(Boolean)};
 const labView=l=>{const cur=stepsOf(l).find(s=>!done(l.id,s[0]));return h('section',{class:'band'},h('div',{class:'in split'},
   h('div',{},h('a',{href:l.mail?'#email':l.fc?'#forecast':'#home',class:'back'},l.mail?'Email công việc':l.fc?'Tất cả đề dự đoán':'Tất cả bài'),h('h1',{class:'dark'},l.name),h('p',{class:'mut'},l.mail?'Email công việc':l.set?`Dùng cho Task ${l.task}`:`Task ${l.task} · ${l.type} · ${l.level}`),l.set?[h('p',{class:'prompt'},l.desc),h('div',{class:'mini'},labPh(l).map(p=>h('div',{},pic(p),h('b',{},p.en),h('small',{},p.vi)))),l.mail&&h('p',{class:'mut kit'},'Nguồn: ',srcs(l.src))]:[l.vi&&h('p',{class:'mut'},l.vi),h('p',{class:'prompt'},l.prompt),figure(l),l.note&&h('p',{class:'mut kit'},l.note),h('p',{class:'kit'},'Câu dùng kèm: ',kit(l).flatMap((s,i)=>[i?', ':'',h('a',{href:'#lab-'+s.id},s.name)]))]),
   h('div',{class:'steps'},stepsOf(l).map(s=>{const ok=done(l.id,s[0]);return h('button',{class:'step'+(ok?' ok':'')+(s===cur?' cur':''),onclick:()=>openStep(l,s[0])},h('span',{},h('b',{},s[1]),h('small',{},s[2])),h('em',{},ok?'Làm lại':s===cur?'Vào học':'Mở'))}))))};
@@ -213,7 +228,7 @@ const start=d=>{if(d?.sess?.q?.length){sess=d.sess;renderSess()}else route()};
 window.claude?.hot?.snapshot?.(()=>({sess}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 
-const here=()=>setSave(local()?'Đang lưu trên máy này':'Trình duyệt đang chặn lưu, tiến độ sẽ mất khi đóng trang');here();
+const here=()=>setSave(local()?window.APP?.msg||'Đang lưu trên máy này':'Trình duyệt đang chặn lưu, tiến độ sẽ mất khi đóng trang');here();if(window.APP)APP.onsave=setSave;
 (async()=>{if(!window.claude?.use)return;
  try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]),id=user&&await user.id();if(!db||!id)return;
   remote=db.collection('data/users/'+id);
